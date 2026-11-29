@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WINICK: Making Things Happen</title>
-    <meta name="description" content="WINICK. Paul Winick is a fractional Chief of Staff providing executive support to founders and CEOs — reducing process, automating the repetitive, and building the systems your business actually needs.">
+    <title>WINICK · Fractional Chief of Staff</title>
+    <meta name="description" content="Executive support and AI-powered operations for founders. Paul Winick is a fractional Chief of Staff — reducing process, automating the repetitive, and building the systems your business actually needs.">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,11 +14,12 @@
         :root {
             --bg:         #FFFFFF;
             --bg-alt:     #F4F1EC;
-            --bg-dark:    #0A0A0A;
-            --text:       #0A0A0A;
+            --bg-dark:    #12181F;
+            --text:       #12181F;
             --text-mid:   #444444;
             --text-muted: #888888;
-            --accent:     #00B4D8;
+            --accent:     #C85000;
+            --accent-on-dark: #FF8C1A;
             --border:     #DEDEDE;
             --white:      #FFFFFF;
         }
@@ -86,11 +87,15 @@
             font-size: 0.68rem; font-weight: 400; letter-spacing: 0.18em;
             text-transform: uppercase; color: var(--accent); margin-bottom: 2rem;
         }
+        .eyebrow-break { display: none; }
+        @media (max-width: 470px) {
+            .eyebrow-break { display: block; }
+        }
         .hero h1 {
             font-size: clamp(3rem, 5.5vw, 5.2rem);
             font-weight: 400; line-height: 1.0; margin-bottom: 2rem;
         }
-        .hero h1 em { font-style: italic; }
+        .hero h1 em { font-style: italic; color: var(--accent); }
         .hero-sub {
             font-size: 1rem; line-height: 1.85;
             color: var(--text-mid); margin-bottom: 2.5rem; max-width: 500px;
@@ -181,7 +186,7 @@
         .ct-user { color: #555; flex-shrink: 0; }
         .ct-input { color: #ccc; }
         .ct-response { padding-left: 0; }
-        .ct-response-label { color: var(--accent); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .ct-response-label { color: var(--accent-on-dark); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
         .ct-line { color: #666; display: flex; align-items: baseline; gap: 0.5rem; }
         .ct-line::before { content: '◆'; color: #333; font-size: 0.5rem; flex-shrink: 0; }
         .ct-line.done { color: #4a7c59; }
@@ -194,7 +199,7 @@
             border: 1px solid var(--border); color: var(--text-mid);
             padding: 0.3rem 0.85rem; font-size: 0.72rem; letter-spacing: 0.04em;
         }
-        .tag.accent { border-color: rgba(0,180,216,0.35); color: var(--accent); }
+        .tag.accent { border-color: rgba(200,80,0,0.35); color: var(--accent); }
 
         /* ── SERVICES ── */
         #services { background: var(--bg-alt); }
@@ -244,7 +249,7 @@
             margin-bottom: 0.35rem; color: var(--text);
         }
         .ai-stat-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
-        .ai-chips { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; flex-wrap: nowrap; gap: 0.35rem; }
+        .ai-chips { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 0.35rem; }
         .ai-chips .chip { padding: 0.3rem 0.6rem; white-space: nowrap; }
         .chip {
             border: 1px solid var(--border); color: var(--text-mid);
@@ -376,16 +381,16 @@
             max-width: 1200px; margin: 0 auto;
             display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: start;
         }
-        .contact-label { font-size: 0.62rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: #666; margin-bottom: 1rem; }
+        .contact-label { font-size: 0.62rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-on-dark); margin-bottom: 1rem; }
         .contact-title { font-size: clamp(1.9rem, 3.2vw, 2.9rem); font-weight: 400; color: var(--white); margin-bottom: 1.25rem; }
         .contact-sub { color: #777; font-size: 0.95rem; line-height: 1.85; margin-bottom: 2.75rem; }
         .contact-methods { display: flex; flex-direction: column; }
         .contact-link {
             display: flex; flex-direction: column;
-            padding: 1.1rem 0; border-bottom: 1px solid #1a1a1a;
+            padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,0.12);
             color: #888; transition: color 0.2s;
         }
-        .contact-link:first-child { border-top: 1px solid #1a1a1a; }
+        .contact-link:first-child { border-top: 1px solid rgba(255,255,255,0.12); }
         .contact-link:hover { color: var(--white); }
         .contact-link-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: #444; margin-bottom: 0.2rem; }
         .contact-link-value { font-size: 0.9rem; }
@@ -399,12 +404,12 @@
         }
         .form-group input, .form-group textarea {
             width: 100%; background: transparent;
-            border: none; border-bottom: 1px solid #222;
+            border: none; border-bottom: 1px solid rgba(255,255,255,0.16);
             padding: 0.6rem 0; color: var(--white);
             font-family: 'Inter', sans-serif; font-size: 0.9rem;
             outline: none; transition: border-color 0.2s;
         }
-        .form-group input:focus, .form-group textarea:focus { border-color: #555; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--accent-on-dark); }
         .form-group input::placeholder, .form-group textarea::placeholder { color: #555; }
         .form-group textarea { height: 100px; resize: none; }
         .form-submit {
@@ -420,7 +425,7 @@
 
         /* ── FOOTER ── */
         footer {
-            background: var(--bg-dark); border-top: 1px solid #111;
+            background: var(--bg-dark); border-top: 1px solid rgba(255,255,255,0.08);
             padding: 1.75rem 2rem;
         }
         .footer-inner {
@@ -430,11 +435,16 @@
         .footer-copy { font-size: 0.7rem; color: #666; }
         .footer-links { display: flex; gap: 1.75rem; }
         .footer-links a { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #666; transition: color 0.2s; }
-        .footer-links a:hover { color: #aaa; }
+        .footer-links a:hover { color: var(--accent-on-dark); }
 
         /* ── REVEAL ── */
         .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.65s ease, transform 0.65s ease; }
         .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Keep the headline on one accent line when the photo column is still beside it. */
+        @media (max-width: 1100px) {
+            .hero { grid-template-columns: 1fr 280px; gap: 3rem; }
+        }
 
         /* ── MOBILE ── */
         @media (max-width: 780px) {
@@ -486,7 +496,7 @@
     <div class="nav-inner">
         <a href="#" class="logo">
             <div class="logo-lockup">
-                <img src="winick-logo.png" alt="WINICK" class="logo-img">
+                <img src="winick-wordmark.png" alt="WINICK" class="logo-img">
                 <span class="logo-sub">Business Operations <span class="logo-pipe">|</span> Strategy <span class="logo-pipe">|</span> Execution</span>
             </div>
         </a>
@@ -507,7 +517,7 @@
 <!-- ══ HERO ══ -->
 <div class="hero">
     <div class="hero-left">
-        <div class="hero-eyebrow">Fractional Chief of Staff | Executive Support to Founders &amp; CEOs</div>
+        <div class="hero-eyebrow">Fractional Chief of Staff · <br class="eyebrow-break">AI&#8209;powered operations</div>
         <h1>The operator <em>founders</em> build with.</h1>
         <p class="hero-sub">I cut through the process overhead, automate the repetitive, and build AI systems out of what's been living across different spreadsheets. Dependable, reliable, and still there when things get complicated. Not a consultant, someone who gets things done.</p>
         <div class="hero-actions">
@@ -576,7 +586,7 @@
             <div class="about-content reveal">
                 <div class="section-label">About</div>
                 <h2 class="section-title">I've sat inside businesses. I know what holds them back.</h2>
-                <p>I'm Paul, based primarily in Dubai. I work with founders and business owners who are focused on growing their businesses but don't always have the time, resources or systems to keep everything running as efficiently as they'd like.</p>
+                <p>I'm Paul. I work with founders and business owners who are focused on growing their businesses but don't always have the time, resources or systems to keep everything running as efficiently as they'd like.</p>
                 <p>That's where I come in. I get involved in the day-to-day operations, identify what's slowing things down and put practical solutions in place. That might mean improving processes, automating repetitive work or building entirely new systems. I'm not there to hand over a report and disappear. I take ownership and see things through.</p>
                 <p>AI has changed what's possible. Using tools like Claude Code, I can now build bespoke business solutions in a fraction of the time and at a fraction of the cost of traditional software development. These aren't theoretical ideas. I've already built and implemented solutions for a client, and I can do the same for your business.</p>
                 <div class="tag-row">

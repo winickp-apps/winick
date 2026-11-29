@@ -14,11 +14,12 @@
         :root {
             --bg:         #FFFFFF;
             --bg-alt:     #F4F1EC;
-            --bg-dark:    #0A0A0A;
-            --text:       #0A0A0A;
+            --bg-dark:    #12181F;
+            --text:       #12181F;
             --text-mid:   #444444;
             --text-muted: #888888;
-            --accent:     #00B4D8;
+            --accent:     #C85000;
+            --accent-on-dark: #FF8C1A;
             --border:     #DEDEDE;
             --white:      #FFFFFF;
         }
@@ -139,7 +140,7 @@
 
         /* ── FOOTER ── */
         footer {
-            background: var(--bg-dark); border-top: 1px solid #111;
+            background: var(--bg-dark); border-top: 1px solid rgba(255,255,255,0.08);
             padding: 1.75rem 2rem;
         }
         .footer-inner {
@@ -149,7 +150,7 @@
         .footer-copy { font-size: 0.7rem; color: #666; }
         .footer-links { display: flex; gap: 1.75rem; }
         .footer-links a { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #666; transition: color 0.2s; }
-        .footer-links a:hover { color: #aaa; }
+        .footer-links a:hover { color: var(--accent-on-dark); }
 
         /* ── LIGHTBOX ── */
         .lightbox {
@@ -200,7 +201,7 @@
     <div class="nav-inner">
         <a href="/" class="logo">
             <div class="logo-lockup">
-                <img src="winick-logo.png" alt="WINICK" class="logo-img">
+                <img src="winick-wordmark.png" alt="WINICK" class="logo-img">
                 <span class="logo-sub">Business Operations <span class="logo-pipe">|</span> Strategy <span class="logo-pipe">|</span> Execution</span>
             </div>
         </a>

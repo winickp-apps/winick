@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#0A0A0A"/>
+  <rect width="32" height="32" fill="#12181F"/>
   <!-- W letterform approximating the WINICK logo style: wide, geometric -->
   <polyline points="4,8 8.5,22 12,13 16,20 19.5,13 23.5,22 28,8"
     fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt"/>
-  <!-- Cyan underline matching logo -->
-  <line x1="4" y1="26" x2="11" y2="26" stroke="#00B4D8" stroke-width="2"/>
+  <!-- Tangerine underline matching the wordmark -->
+  <line x1="4" y1="26" x2="11" y2="26" stroke="#FF8C1A" stroke-width="2"/>
 </svg>
