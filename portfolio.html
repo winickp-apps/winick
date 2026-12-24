@@ -86,7 +86,11 @@
             font-size: clamp(1.9rem, 3.2vw, 2.9rem);
             font-weight: 400; margin-bottom: 1rem;
         }
-        .section-header { margin-bottom: 4rem; }
+        .section-header { margin-bottom: 2.25rem; }
+        .port-note {
+            font-size: 0.88rem; line-height: 1.7;
+            color: var(--text-muted); max-width: 540px;
+        }
 
         /* ── CHIP ── */
         .chip {
@@ -96,13 +100,41 @@
 
         /* ── PORTFOLIO ── */
         #portfolio { background: var(--bg); }
-        .port-cats { display: flex; flex-direction: column; gap: 4rem; }
-        .port-cat-label {
-            font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase;
-            color: var(--text-muted); margin-bottom: 1.5rem;
+        .port-filters {
+            display: flex; flex-wrap: wrap; gap: 0.5rem;
+            margin-bottom: 1.75rem;
+        }
+        .port-filter {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem; font-weight: 400;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--text-mid);
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 0.55rem 1rem;
+            cursor: pointer;
+            transition: color 0.15s, border-color 0.15s, background 0.15s;
+        }
+        .port-filter:hover {
+            color: var(--text);
+            border-color: var(--text);
+        }
+        .port-filter.active {
+            color: var(--white);
+            background: var(--bg-dark);
+            border-color: var(--bg-dark);
+        }
+        .port-filter.active:hover {
+            color: var(--white);
+            border-color: var(--bg-dark);
+        }
+        .port-filter:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
         .port-list { border-top: 1px solid var(--border); }
         .port-item { border-bottom: 1px solid var(--border); }
+        .port-item.is-hidden { display: none; }
         .port-header {
             padding: 1.4rem 0;
             display: flex; align-items: center; gap: 1.5rem;
@@ -226,226 +258,189 @@
         <div class="section-header">
             <div class="section-label">Portfolio</div>
             <h2 class="section-title">Real work. Real clients.</h2>
+            <p class="port-note">Custom systems and websites are built with Claude Code or Grok Bot.</p>
         </div>
 
-        <div class="port-cats">
+        <div class="port-filters" role="group" aria-label="Filter portfolio">
+            <button type="button" class="port-filter active" data-filter="all" aria-pressed="true" onclick="filterPort(this)">All</button>
+            <button type="button" class="port-filter" data-filter="cos" aria-pressed="false" onclick="filterPort(this)">Chief of Staff &amp; Strategy</button>
+            <button type="button" class="port-filter" data-filter="systems" aria-pressed="false" onclick="filterPort(this)">Systems &amp; Websites</button>
+        </div>
 
-            <!-- AI / Built with Claude Code or Grok Bot -->
-            <div class="port-cat">
-                <div class="port-cat-label">Built with Claude Code or Grok Bot</div>
-                <div class="port-list">
+        <div class="port-list">
 
-                    <div class="port-item" onclick="togglePort(this)">
-                        <div class="port-header">
-                            <div class="port-logo-wrap"><img src="portfolio/ids-logo.webp" alt="IDS-GCC"></div>
-                            <div>
-                                <div class="port-name">IDS Operations Portal</div>
-                                <div class="port-tagline">IDS-GCC &middot; Internal operations system</div>
-                            </div>
-                            <span class="port-toggle">+</span>
-                        </div>
-                        <div class="port-body">
-                            <p class="port-desc">IDS-GCC is a UAE engineering contractor in the power distribution sector. I designed and built their entire internal operations portal from scratch: project tracking, bid and opportunity management, automated tender monitoring (scraping two government procurement portals twice daily), a finance dashboard, employee and leave management, and a 1,100-contact searchable directory. Built and deployed in under six weeks.</p>
-                            <div class="port-chips">
-                                <span class="chip">Next.js</span>
-                                <span class="chip">Supabase</span>
-                                <span class="chip">Cloudflare Worker</span>
-                                <span class="chip">Vercel</span>
-                                <span class="chip">Claude Code</span>
-                            </div>
-                            <div class="port-screenshots">
-                                <img src="portfolio/ids-home.png" alt="IDS Portal home screen" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
-                                <img src="portfolio/ids-tenders.png" alt="IDS Tender Monitoring" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
-                            </div>
-                        </div>
+            <div class="port-item" data-categories="cos systems" onclick="togglePort(this)">
+                <div class="port-header">
+                    <div class="port-logo-wrap"><img src="portfolio/mbellab-logo.png" alt="mBELLAb"></div>
+                    <div>
+                        <div class="port-name">mBELLAb Power Solutions</div>
+                        <div class="port-tagline">Fractional Chief of Staff &middot; Operations Portal</div>
                     </div>
-
-                    <div class="port-item" onclick="togglePort(this)">
-                        <div class="port-header">
-                            <div class="port-logo-wrap"><img src="portfolio/mbellab-logo.png" alt="mBELLAb"></div>
-                            <div>
-                                <div class="port-name">mBELLAb Operations Portal</div>
-                                <div class="port-tagline">mBELLAb Power Solutions &middot; Quotation and payment management</div>
-                            </div>
-                            <span class="port-toggle">+</span>
-                        </div>
-                        <div class="port-body">
-                            <p class="port-desc">An internal portal replacing manual spreadsheet processes for a UAE engineering firm. Manages quotation creation and tracking, payment term visibility, and document generation. Deployed to production and used daily. <a href="index.html#case-study">Read the full case study &rarr;</a></p>
-                            <div class="port-chips">
-                                <span class="chip">HTML / CSS / JS</span>
-                                <span class="chip">Cloudflare Worker</span>
-                                <span class="chip">Supabase</span>
-                                <span class="chip">Claude Code</span>
-                            </div>
-                            <div class="port-screenshots">
-                                <img src="portfolio/MB.png" alt="mBELLAb Operations Portal" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
-                            </div>
-                        </div>
+                    <span class="port-toggle">+</span>
+                </div>
+                <div class="port-body">
+                    <p class="port-desc">Embedded as fractional Chief of Staff to the Managing Director of mBELLAb Power Solutions, a UAE engineering contractor in the power distribution sector. I cover internal operations, supplier coordination, and the tender pipeline, and I built the operations portal that replaced their spreadsheet processes: quotation creation and tracking, payment term visibility, and document generation. Deployed to production and used daily. <a href="index.html#case-study" onclick="event.stopPropagation()">Read the full case study &rarr;</a></p>
+                    <div class="port-chips">
+                        <span class="chip">HTML / CSS / JS</span>
+                        <span class="chip">Cloudflare Worker</span>
+                        <span class="chip">Supabase</span>
+                        <span class="chip">Claude Code</span>
                     </div>
-
-                    <div class="port-item" onclick="togglePort(this)">
-                        <div class="port-header">
-                            <div class="port-logo-wrap"><img src="portfolio/mc-logo.jpg" alt="The MORECREATIVE"></div>
-                            <div>
-                                <div class="port-name">The MORECREATIVE</div>
-                                <div class="port-tagline">The MORECREATIVE &middot; Agency operating system</div>
-                            </div>
-                            <span class="port-toggle">+</span>
-                        </div>
-                        <div class="port-body">
-                            <p class="port-desc">A bespoke business operating system for a Dubai-based creative talent agency, built to replace over fifteen spreadsheets. Manages 356 talents and 273 brands across a connected system of projects, opportunities, meetings, finance, and team earnings. The founder can see everything happening in the business from a single screen.</p>
-                            <div class="port-chips">
-                                <span class="chip">Next.js</span>
-                                <span class="chip">Supabase</span>
-                                <span class="chip">Vercel</span>
-                                <span class="chip">Claude Code</span>
-                            </div>
-                            <div class="port-screenshots">
-                                <img src="portfolio/MC1.png" alt="The MORECREATIVE dashboard" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
-                            </div>
-                        </div>
+                    <div class="port-screenshots">
+                        <img src="portfolio/MB.png" alt="mBELLAb Operations Portal" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
                     </div>
-
-                    <div class="port-item" onclick="togglePort(this)">
-                        <div class="port-header">
-                            <div class="port-logo-wrap"><img src="portfolio/cambourne-logo.png" alt="Cambourne &amp; Alconbury"></div>
-                            <div>
-                                <div class="port-name">Cambourne &amp; Alconbury Home Maintenance</div>
-                                <div class="port-tagline">Home maintenance contractor &middot; Marketing website</div>
-                            </div>
-                            <span class="port-toggle">+</span>
-                        </div>
-                        <div class="port-body">
-                            <p class="port-desc">A clean marketing website for a UK-based home maintenance and property improvement contractor. Static, zero ongoing hosting cost, deployed to Cloudflare Pages. Designed to convert visitors into enquiries across kitchens, carpentry, flooring, and garden work.</p>
-                            <div class="port-chips">
-                                <span class="chip">HTML / CSS</span>
-                                <span class="chip">Cloudflare Pages</span>
-                                <span class="chip">Claude Code</span>
-                            </div>
-                            <div class="port-screenshots">
-                                <img src="portfolio/Cam1.png" alt="Cambourne project 1" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
-                                <img src="portfolio/Cam2.png" alt="Cambourne project 2" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
-                                <img src="portfolio/Cam3.png" alt="Cambourne project 3" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
-                                <img src="portfolio/Cam4.png" alt="Cambourne project 4" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="port-item" onclick="togglePort(this)">
-                        <div class="port-header">
-                            <div class="port-logo-wrap"><img src="portfolio/rjp-logo.png" alt="RJP Commercial Services"></div>
-                            <div>
-                                <div class="port-name">RJP Commercial Services</div>
-                                <div class="port-tagline">Commercial and hospitality cleaning &middot; Marketing website</div>
-                            </div>
-                            <span class="port-toggle">+</span>
-                        </div>
-                        <div class="port-body">
-                            <p class="port-desc">RJP Commercial Services is a commercial and hospitality cleaning company based in Clavering, Saffron Walden. I rebuilt their five-page static website — Home, Carpet Cleaning, Work With Us, Cleaning for Change, and Privacy Policy — in HTML, Tailwind CSS, and vanilla JavaScript, then deployed it on Vercel with custom domain DNS. The design is tailored to offices, preschools and nurseries, end-of-tenancy, pubs, restaurants, and hotels, with a looping desktop hero video (fallback poster and reduced-motion support), before/after comparison sliders, a photo gallery with lightbox, and direct-submission enquiry forms. Live at <a href="https://rjpcommercialservices.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">rjpcommercialservices.com</a>.</p>
-                            <div class="port-chips">
-                                <span class="chip">HTML / CSS / JS</span>
-                                <span class="chip">Tailwind CSS</span>
-                                <span class="chip">Vercel</span>
-                                <span class="chip">Grok Bot</span>
-                            </div>
-                            <div class="port-screenshots">
-                                <img src="portfolio/rjp-desktop.png" alt="RJP Commercial Services homepage" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
 
-            <!-- Chief of Staff / Executive Support -->
-            <div class="port-cat">
-                <div class="port-cat-label">Chief of Staff / Executive Support</div>
-                <div class="port-list">
-
-                    <div class="port-item" onclick="togglePort(this)">
-                        <div class="port-header">
-                            <div class="port-logo-wrap"><img src="portfolio/mbellab-logo.png" alt="mBELLAb"></div>
-                            <div>
-                                <div class="port-name">mBELLAb Power Solutions</div>
-                                <div class="port-tagline">Fractional Chief of Staff</div>
-                            </div>
-                            <span class="port-toggle">+</span>
-                        </div>
-                        <div class="port-body">
-                            <p class="port-desc">Embedded as fractional Chief of Staff to the Managing Director of a UAE engineering contractor in the power distribution sector. Responsible for internal operations, supplier coordination, tender pipeline management, and building the operational systems that allow the business to scale without adding headcount.</p>
-                        </div>
+            <div class="port-item" data-categories="cos systems" onclick="togglePort(this)">
+                <div class="port-header">
+                    <div class="port-logo-wrap"><img src="portfolio/mc-logo.jpg" alt="The MORECREATIVE"></div>
+                    <div>
+                        <div class="port-name">The MORECREATIVE</div>
+                        <div class="port-tagline">Fractional Chief of Staff &middot; Agency Operating System</div>
                     </div>
-
-                    <div class="port-item" onclick="togglePort(this)">
-                        <div class="port-header">
-                            <div class="port-logo-wrap"><img src="portfolio/mc-logo.jpg" alt="The MORECREATIVE"></div>
-                            <div>
-                                <div class="port-name">The MORECREATIVE</div>
-                                <div class="port-tagline">Fractional Chief of Staff</div>
-                            </div>
-                            <span class="port-toggle">+</span>
-                        </div>
-                        <div class="port-body">
-                            <p class="port-desc">Supporting the founder of a Dubai-based creative talent agency across business operations, strategy, and stakeholder management. Helped build the operational infrastructure to manage a growing roster and pipeline without losing the personal relationships at the core of the business.</p>
-                        </div>
+                    <span class="port-toggle">+</span>
+                </div>
+                <div class="port-body">
+                    <p class="port-desc">Fractional Chief of Staff to the founder of The MORECREATIVE, a Dubai-based creative talent agency, covering business operations, strategy, and stakeholder management. I also built their operating system to replace over fifteen spreadsheets. It manages 356 talents and 273 brands across projects, opportunities, meetings, finance, and team earnings, so the founder can see the whole business from a single screen.</p>
+                    <div class="port-chips">
+                        <span class="chip">Next.js</span>
+                        <span class="chip">Supabase</span>
+                        <span class="chip">Vercel</span>
+                        <span class="chip">Claude Code</span>
                     </div>
-
-                    <div class="port-item" onclick="togglePort(this)">
-                        <div class="port-header">
-                            <div class="port-logo-wrap"><img src="portfolio/ohere-logo.png" alt="Ohere Technologies"></div>
-                            <div>
-                                <div class="port-name">Ohere Technologies</div>
-                                <div class="port-tagline">Strategy &amp; Executive Support &middot; Nigeria</div>
-                            </div>
-                            <span class="port-toggle">+</span>
-                        </div>
-                        <div class="port-body">
-                            <p class="port-desc">Supporting the founding team of a Nigerian fintech startup building credit infrastructure for underserved Nigerians. Work spans investor materials, strategic positioning, pitch preparation, and helping the team communicate a complex, long-term vision clearly to the right audiences.</p>
-                        </div>
+                    <div class="port-screenshots">
+                        <img src="portfolio/MC1.png" alt="The MORECREATIVE dashboard" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
                     </div>
+                </div>
+            </div>
 
-                    <div class="port-item" onclick="togglePort(this)">
-                        <div class="port-header">
-                            <div class="port-logo-monogram">PL</div>
-                            <div style="margin-left:1.5rem">
-                                <div class="port-name">ProsperityLab</div>
-                                <div class="port-tagline">Strategy &amp; Executive Support &middot; DIFC Innovation Hub, Dubai</div>
-                            </div>
-                            <span class="port-toggle">+</span>
-                        </div>
-                        <div class="port-body">
-                            <p class="port-desc">Supporting the leadership team of a Dubai-based wealth technology R&amp;D lab conducting original research into financial decision-making and building software products. Work spans strategy, investor relations, and translating complex research into clear commercial narratives.</p>
-                        </div>
+            <div class="port-item" data-categories="systems" onclick="togglePort(this)">
+                <div class="port-header">
+                    <div class="port-logo-wrap"><img src="portfolio/ids-logo.webp" alt="IDS-GCC"></div>
+                    <div>
+                        <div class="port-name">IDS Operations Portal</div>
+                        <div class="port-tagline">IDS-GCC &middot; Custom Operations Portal</div>
                     </div>
-
-                    <div class="port-item" onclick="togglePort(this)">
-                        <div class="port-header">
-                            <div class="port-logo-wrap"><img src="portfolio/heed-logo.svg" alt="Heed"></div>
-                            <div>
-                                <div class="port-name">Heed</div>
-                                <div class="port-tagline">Executive Support &middot; Internal communications platform</div>
-                            </div>
-                            <span class="port-toggle">+</span>
-                        </div>
-                        <div class="port-body">
-                            <p class="port-desc">Supporting the team at Heed, an all-in-one internal communications platform built to connect and engage employees across desktop, mobile, and digital signage channels.</p>
-                        </div>
+                    <span class="port-toggle">+</span>
+                </div>
+                <div class="port-body">
+                    <p class="port-desc">IDS-GCC is a UAE engineering contractor in the power distribution sector. I designed and built their entire internal operations portal from scratch: project tracking, bid and opportunity management, automated tender monitoring (scraping two government procurement portals twice daily), a finance dashboard, employee and leave management, and a 1,100-contact searchable directory. Built and deployed in under six weeks.</p>
+                    <div class="port-chips">
+                        <span class="chip">Next.js</span>
+                        <span class="chip">Supabase</span>
+                        <span class="chip">Cloudflare Worker</span>
+                        <span class="chip">Vercel</span>
+                        <span class="chip">Claude Code</span>
                     </div>
-
-                    <div class="port-item" onclick="togglePort(this)">
-                        <div class="port-header">
-                            <div class="port-logo-wrap"><img src="portfolio/headstarter-logo.png" alt="HeadStarter"></div>
-                            <div>
-                                <div class="port-name">HeadStarter</div>
-                                <div class="port-tagline">Executive Support &middot; Hedera-based crypto launchpad</div>
-                            </div>
-                            <span class="port-toggle">+</span>
-                        </div>
-                        <div class="port-body">
-                            <p class="port-desc">Supporting the team at HeadStarter, a crypto launchpad built on the Hedera network, with operational and strategic support.</p>
-                        </div>
+                    <div class="port-screenshots">
+                        <img src="portfolio/ids-home.png" alt="IDS Portal home screen" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
+                        <img src="portfolio/ids-tenders.png" alt="IDS Tender Monitoring" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
                     </div>
+                </div>
+            </div>
 
+            <div class="port-item" data-categories="systems" onclick="togglePort(this)">
+                <div class="port-header">
+                    <div class="port-logo-wrap"><img src="portfolio/rjp-logo.png" alt="RJP Commercial Services"></div>
+                    <div>
+                        <div class="port-name">RJP Commercial Services</div>
+                        <div class="port-tagline">Commercial cleaning &middot; Website build</div>
+                    </div>
+                    <span class="port-toggle">+</span>
+                </div>
+                <div class="port-body">
+                    <p class="port-desc">RJP Commercial Services is a commercial and hospitality cleaning company based in Clavering, Saffron Walden. I rebuilt their five-page static website — Home, Carpet Cleaning, Work With Us, Cleaning for Change, and Privacy Policy — in HTML, Tailwind CSS, and vanilla JavaScript, then deployed it on Vercel with custom domain DNS. The design is tailored to offices, preschools and nurseries, end-of-tenancy, pubs, restaurants, and hotels, with a looping desktop hero video (fallback poster and reduced-motion support), before/after comparison sliders, a photo gallery with lightbox, and direct-submission enquiry forms. Live at <a href="https://rjpcommercialservices.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">rjpcommercialservices.com</a>.</p>
+                    <div class="port-chips">
+                        <span class="chip">HTML / CSS / JS</span>
+                        <span class="chip">Tailwind CSS</span>
+                        <span class="chip">Vercel</span>
+                        <span class="chip">Grok Bot</span>
+                    </div>
+                    <div class="port-screenshots">
+                        <img src="portfolio/rjp-desktop.png" alt="RJP Commercial Services homepage" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item" data-categories="systems" onclick="togglePort(this)">
+                <div class="port-header">
+                    <div class="port-logo-wrap"><img src="portfolio/cambourne-logo.png" alt="Cambourne &amp; Alconbury"></div>
+                    <div>
+                        <div class="port-name">Cambourne &amp; Alconbury Home Maintenance</div>
+                        <div class="port-tagline">Home maintenance contractor &middot; Marketing website</div>
+                    </div>
+                    <span class="port-toggle">+</span>
+                </div>
+                <div class="port-body">
+                    <p class="port-desc">A clean marketing website for a UK-based home maintenance and property improvement contractor. Static, zero ongoing hosting cost, deployed to Cloudflare Pages. Designed to convert visitors into enquiries across kitchens, carpentry, flooring, and garden work.</p>
+                    <div class="port-chips">
+                        <span class="chip">HTML / CSS</span>
+                        <span class="chip">Cloudflare Pages</span>
+                        <span class="chip">Claude Code</span>
+                    </div>
+                    <div class="port-screenshots">
+                        <img src="portfolio/Cam1.png" alt="Cambourne project 1" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
+                        <img src="portfolio/Cam2.png" alt="Cambourne project 2" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
+                        <img src="portfolio/Cam3.png" alt="Cambourne project 3" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
+                        <img src="portfolio/Cam4.png" alt="Cambourne project 4" onclick="openLightbox(this.src,this.alt);event.stopPropagation()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="port-item" data-categories="cos" onclick="togglePort(this)">
+                <div class="port-header">
+                    <div class="port-logo-wrap"><img src="portfolio/ohere-logo.png" alt="Ohere Technologies"></div>
+                    <div>
+                        <div class="port-name">Ohere Technologies</div>
+                        <div class="port-tagline">Strategy &amp; Executive Support &middot; Nigeria</div>
+                    </div>
+                    <span class="port-toggle">+</span>
+                </div>
+                <div class="port-body">
+                    <p class="port-desc">Supporting the founding team of a Nigerian fintech startup building credit infrastructure for underserved Nigerians. Work spans investor materials, strategic positioning, pitch preparation, and helping the team communicate a complex, long-term vision clearly to the right audiences.</p>
+                </div>
+            </div>
+
+            <div class="port-item" data-categories="cos" onclick="togglePort(this)">
+                <div class="port-header">
+                    <div class="port-logo-wrap"><div class="port-logo-monogram">PL</div></div>
+                    <div>
+                        <div class="port-name">ProsperityLab</div>
+                        <div class="port-tagline">Strategy &amp; Executive Support &middot; DIFC Innovation Hub, Dubai</div>
+                    </div>
+                    <span class="port-toggle">+</span>
+                </div>
+                <div class="port-body">
+                    <p class="port-desc">Supporting the leadership team of a Dubai-based wealth technology R&amp;D lab conducting original research into financial decision-making and building software products. Work spans strategy, investor relations, and translating complex research into clear commercial narratives.</p>
+                </div>
+            </div>
+
+            <div class="port-item" data-categories="cos" onclick="togglePort(this)">
+                <div class="port-header">
+                    <div class="port-logo-wrap"><img src="portfolio/heed-logo.svg" alt="Heed"></div>
+                    <div>
+                        <div class="port-name">Heed</div>
+                        <div class="port-tagline">Executive Support &middot; Internal communications platform</div>
+                    </div>
+                    <span class="port-toggle">+</span>
+                </div>
+                <div class="port-body">
+                    <p class="port-desc">Supporting the team at Heed, an all-in-one internal communications platform built to connect and engage employees across desktop, mobile, and digital signage channels.</p>
+                </div>
+            </div>
+
+            <div class="port-item" data-categories="cos" onclick="togglePort(this)">
+                <div class="port-header">
+                    <div class="port-logo-wrap"><img src="portfolio/headstarter-logo.png" alt="HeadStarter"></div>
+                    <div>
+                        <div class="port-name">HeadStarter</div>
+                        <div class="port-tagline">Executive Support &middot; Hedera-based crypto launchpad</div>
+                    </div>
+                    <span class="port-toggle">+</span>
+                </div>
+                <div class="port-body">
+                    <p class="port-desc">Supporting the team at HeadStarter, a crypto launchpad built on the Hedera network, with operational and strategic support.</p>
                 </div>
             </div>
 
@@ -482,6 +477,21 @@
 
     function togglePort(el) {
         el.classList.toggle('open');
+    }
+
+    function filterPort(btn) {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.port-filter').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.port-item').forEach(item => {
+            const cats = (item.dataset.categories || '').split(/\s+/);
+            const show = filter === 'all' || cats.includes(filter);
+            item.classList.toggle('is-hidden', !show);
+            if (!show) item.classList.remove('open');
+        });
     }
 
     function openLightbox(src, alt) {
