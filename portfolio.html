@@ -3,8 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio — WINICK</title>
+    <title>Portfolio · WINICK</title>
     <meta name="description" content="Real work. Real clients. A portfolio of AI-built tools and Chief of Staff engagements by Paul Winick.">
+    <link rel="canonical" href="https://winick.co.uk/portfolio.html">
+    <meta property="og:title" content="Portfolio · WINICK">
+    <meta property="og:description" content="Real work. Real clients. A portfolio of AI-built tools and Chief of Staff engagements by Paul Winick.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://winick.co.uk/portfolio.html">
+    <meta property="og:site_name" content="WINICK">
+    <meta property="og:image" content="https://winick.co.uk/portfolio/MB.png">
+    <meta property="og:image:alt" content="mBELLAb Operations Portal">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Portfolio · WINICK">
+    <meta name="twitter:description" content="Real work. Real clients. A portfolio of AI-built tools and Chief of Staff engagements by Paul Winick.">
+    <meta name="twitter:image" content="https://winick.co.uk/portfolio/MB.png">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,6 +183,40 @@
         .port-screenshots { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; max-width: 760px; }
         .port-screenshots img { width: 100%; display: block; border: 1px solid var(--border); }
 
+        /* ── CONTACT CTA ── */
+        .port-cta {
+            background: var(--bg-alt);
+            border-top: 1px solid var(--border);
+            padding: 5rem 2rem;
+        }
+        .port-cta-inner { max-width: 1200px; margin: 0 auto; }
+        .port-cta h2 {
+            font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+            font-weight: 400; margin-bottom: 1rem;
+        }
+        .port-cta p {
+            font-size: 1rem; color: var(--text-mid);
+            max-width: 520px; line-height: 1.85; margin-bottom: 2rem;
+        }
+        .port-cta-actions { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+        .btn-primary {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--white); background: var(--text);
+            padding: 0.9rem 1.75rem;
+            transition: background 0.2s;
+            display: inline-block;
+        }
+        .btn-primary:hover { background: #333; }
+        .port-cta-mail {
+            font-size: 0.75rem; font-weight: 400; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--accent-text);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .port-cta-mail:hover { color: var(--text); border-color: var(--text); }
+
         /* ── FOOTER ── */
         footer {
             background: var(--bg-dark); border-top: 1px solid rgba(255,255,255,0.08);
@@ -221,6 +267,7 @@
                 padding: 1.5rem; gap: 1.25rem; z-index: 99;
             }
             section { padding: 4rem 1.5rem; }
+            .port-cta { padding: 4rem 1.5rem; }
             .port-screenshots { grid-template-columns: 1fr; }
             .port-body { padding-left: 0; }
             .footer-inner { flex-direction: column; text-align: center; }
@@ -350,7 +397,7 @@
                     <span class="port-toggle">+</span>
                 </div>
                 <div class="port-body">
-                    <p class="port-desc">RJP Commercial Services is a commercial and hospitality cleaning company based in Clavering, Saffron Walden. I rebuilt their five-page static website — Home, Carpet Cleaning, Work With Us, Cleaning for Change, and Privacy Policy — in HTML, Tailwind CSS, and vanilla JavaScript, then deployed it on Vercel with custom domain DNS. The design is tailored to offices, preschools and nurseries, end-of-tenancy, pubs, restaurants, and hotels, with a looping desktop hero video (fallback poster and reduced-motion support), before/after comparison sliders, a photo gallery with lightbox, and direct-submission enquiry forms. Live at <a href="https://rjpcommercialservices.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">rjpcommercialservices.com</a>.</p>
+                    <p class="port-desc">RJP Commercial Services is a commercial and hospitality cleaning company based in Clavering, Saffron Walden. I rebuilt their five-page static website covering Home, Carpet Cleaning, Work With Us, Cleaning for Change, and Privacy Policy, in HTML, Tailwind CSS, and vanilla JavaScript, then deployed it on Vercel with custom domain DNS. The design is tailored to offices, preschools and nurseries, end-of-tenancy, pubs, restaurants, and hotels, with a looping desktop hero video (fallback poster and reduced-motion support), before/after comparison sliders, a photo gallery with lightbox, and direct-submission enquiry forms. Live at <a href="https://rjpcommercialservices.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">rjpcommercialservices.com</a>.</p>
                     <div class="port-chips">
                         <span class="chip">HTML / CSS / JS</span>
                         <span class="chip">Tailwind CSS</span>
@@ -444,6 +491,19 @@
                 </div>
             </div>
 
+        </div>
+    </div>
+</section>
+
+<!-- ══ CONTACT CTA ══ -->
+<section class="port-cta" id="contact">
+    <div class="port-cta-inner">
+        <div class="section-label">Contact</div>
+        <h2>Let's talk about your business.</h2>
+        <p>If you need a system built, a website shipped, or an operator alongside you, start with a conversation.</p>
+        <div class="port-cta-actions">
+            <a href="index.html#contact" class="btn-primary">Let's talk</a>
+            <a href="mailto:paul@winick.co.uk" class="port-cta-mail">paul@winick.co.uk</a>
         </div>
     </div>
 </section>

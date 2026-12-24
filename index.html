@@ -4,7 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WINICK · Fractional Chief of Staff</title>
-    <meta name="description" content="Executive support and AI-powered operations for founders. Paul Winick is a fractional Chief of Staff — reducing process, automating the repetitive, and building the systems your business actually needs.">
+    <meta name="description" content="Executive support and AI-powered operations for founders. Paul Winick is a fractional Chief of Staff, reducing process, automating the repetitive, and building the systems your business actually needs.">
+    <link rel="canonical" href="https://winick.co.uk/">
+    <meta property="og:title" content="WINICK · Fractional Chief of Staff">
+    <meta property="og:description" content="Executive support and AI-powered operations for founders. Paul Winick is a fractional Chief of Staff, reducing process, automating the repetitive, and building the systems your business actually needs.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://winick.co.uk/">
+    <meta property="og:site_name" content="WINICK">
+    <meta property="og:image" content="https://winick.co.uk/paul.jpg">
+    <meta property="og:image:alt" content="Paul Winick">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WINICK · Fractional Chief of Staff">
+    <meta name="twitter:description" content="Executive support and AI-powered operations for founders. Paul Winick is a fractional Chief of Staff, reducing process, automating the repetitive, and building the systems your business actually needs.">
+    <meta name="twitter:image" content="https://winick.co.uk/paul.jpg">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -235,7 +247,7 @@
         .service-item.open .svc-detail { display: block; }
         .svc-detail ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.45rem; }
         .svc-detail li { font-size: 0.8rem; color: var(--text-mid); line-height: 1.65; padding-left: 1rem; position: relative; }
-        .svc-detail li::before { content: '—'; position: absolute; left: 0; color: var(--accent-text); font-size: 0.75rem; }
+        .svc-detail li::before { content: '·'; position: absolute; left: 0; color: var(--accent-text); font-size: 0.75rem; }
 
         /* ── AI SECTION ── */
         #ai { background: var(--bg); }
@@ -326,6 +338,24 @@
         .cs-full.open { display: block; }
         .cs-full p { font-size: 0.925rem; line-height: 1.9; color: var(--text-mid); margin-bottom: 1rem; }
         .cs-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
+        .more-builds { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+        .more-builds-list { border-top: 1px solid var(--border); }
+        .more-build {
+            display: grid; grid-template-columns: 220px 1fr; gap: 2rem;
+            padding: 1.5rem 0; border-bottom: 1px solid var(--border);
+        }
+        .more-build-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem; font-weight: 500; color: var(--text);
+        }
+        .more-build p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; }
+        .more-builds-link {
+            display: inline-block; margin-top: 1.5rem;
+            font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--accent-text); border-bottom: 1px solid transparent;
+            transition: border-color 0.15s, color 0.15s;
+        }
+        .more-builds-link:hover { color: var(--text); border-color: var(--text); }
 
         /* ── TESTIMONIALS ── */
         .testi-grid {
@@ -469,6 +499,7 @@
             .cs-stat:last-child { border-bottom: none; }
             .cs-built-grid { grid-template-columns: 1fr; }
             .cs-body { padding: 2rem; }
+            .more-build { grid-template-columns: 1fr; gap: 0.4rem; }
             .testi-grid { grid-template-columns: 1fr; }
             .testi-card { border-right: none; border-bottom: 1px solid var(--border); }
             .testi-card:last-child { border-bottom: none; }
@@ -560,23 +591,23 @@
             <div class="claude-terminal reveal">
                 <div class="ct-bar">
                     <div class="ct-dot r"></div><div class="ct-dot y"></div><div class="ct-dot g"></div>
-                    <span class="ct-title">claude - bash</span>
+                    <span class="ct-title">ai - bash</span>
                 </div>
                 <div class="ct-body">
                     <div class="ct-prompt">
                         <span class="ct-user">$</span>
-                        <span class="ct-input">claude "build an operations portal for three companies"</span>
+                        <span class="ct-input">build "operations systems for client businesses"</span>
                     </div>
                     <div class="ct-response">
-                        <div class="ct-response-label">Claude Code</div>
+                        <div class="ct-response-label">Claude Code · Grok Bot</div>
                         <div class="ct-line">Reading business requirements...</div>
-                        <div class="ct-line">Designing Supabase schema for 3 entities</div>
-                        <div class="ct-line">Building pipeline tracker with live KPIs</div>
-                        <div class="ct-line">Adding quote generator, under 60s per doc</div>
-                        <div class="ct-line">Compliance register + expiry alerts</div>
-                        <div class="ct-line">Role-based auth via Cloudflare Worker</div>
-                        <div class="ct-line">Deploying to Vercel...</div>
-                        <div class="ct-line done">Production ready · 4 weeks · AED 0 dev cost</div>
+                        <div class="ct-line">Designing operational systems and websites</div>
+                        <div class="ct-line">Building portals, dashboards, and workflows</div>
+                        <div class="ct-line">Adding quote generation and live tracking</div>
+                        <div class="ct-line">Connecting data, auth, and automations</div>
+                        <div class="ct-line">Shipping with agents and review loops</div>
+                        <div class="ct-line">Deploying to production...</div>
+                        <div class="ct-line done">Production ready · multiple client systems shipped</div>
                     </div>
                     <div class="ct-prompt">
                         <span class="ct-user">$</span>
@@ -589,7 +620,7 @@
                 <h2 class="section-title">I've sat inside businesses. I know what holds them back.</h2>
                 <p>I'm Paul. I work with founders and business owners who are focused on growing their businesses but don't always have the time, resources or systems to keep everything running as efficiently as they'd like.</p>
                 <p>That's where I come in. I get involved in the day-to-day operations, identify what's slowing things down and put practical solutions in place. That might mean improving processes, automating repetitive work or building entirely new systems. I'm not there to hand over a report and disappear. I take ownership and see things through.</p>
-                <p>AI has changed what's possible. Using tools like Claude Code, I can now build bespoke business solutions in a fraction of the time and at a fraction of the cost of traditional software development. These aren't theoretical ideas. I've already built and implemented solutions for a client, and I can do the same for your business.</p>
+                <p>AI has changed what's possible. Using tools like Claude Code, Grok Bot, and AI agents, I can now build bespoke business solutions in a fraction of the time and at a fraction of the cost of traditional software development. These aren't theoretical ideas. I've already built and shipped custom operational systems and websites across multiple clients, and I can do the same for your business.</p>
                 <div class="tag-row">
                     <span class="tag">Operations</span>
                     <span class="tag">Execution</span>
@@ -597,6 +628,8 @@
                     <span class="tag">Founder Support</span>
                     <span class="tag accent">AI-Assisted Development</span>
                     <span class="tag accent">Claude Code</span>
+                    <span class="tag accent">Grok Bot</span>
+                    <span class="tag accent">AI Agents</span>
                 </div>
             </div>
         </div>
@@ -641,7 +674,7 @@
                         <span class="svc-toggle-icon">+</span>
                     </div>
                     <p class="svc-tagline">Making your business run more smoothly.</p>
-                    <p>As businesses grow, things become more complicated. I help resolve operational problems, improve the way people and processes work together, and introduce practical structure where it's needed — without adding unnecessary bureaucracy.</p>
+                    <p>As businesses grow, things become more complicated. I help resolve operational problems, improve the way people and processes work together, and introduce practical structure where it's needed, without adding unnecessary bureaucracy.</p>
                     <div class="svc-detail">
                         <ul>
                             <li>Reviewing and improving day-to-day processes</li>
@@ -681,7 +714,7 @@
                         <span class="svc-toggle-icon">+</span>
                     </div>
                     <p class="svc-tagline">Practical technology that makes work easier.</p>
-                    <p>I help businesses use AI and modern tools to simplify everyday tasks, improve visibility and reduce unnecessary administration. The focus is on useful solutions that fit the way the business actually operates — not technology for its own sake.</p>
+                    <p>I help businesses use AI and modern tools to simplify everyday tasks, improve visibility and reduce unnecessary administration. The focus is on useful solutions that fit the way the business actually operates, not technology for its own sake.</p>
                     <div class="svc-detail">
                         <ul>
                             <li>Creating practical dashboards and tracking tools</li>
@@ -704,21 +737,23 @@
             <div class="ai-content reveal">
                 <div class="section-label">AI & Systems</div>
                 <h2 class="section-title">The barrier to bespoke software just dropped to near zero.</h2>
-                <p>Working with Claude Code (Anthropic's AI development tool), I can design, build, and deploy custom operational software that would previously have required a development agency, a lengthy requirements phase, and a significant budget.</p>
+                <p>Working with Claude Code, Grok Bot, and AI agents, I can design, build, and deploy custom operational software that would previously have required a development agency, a lengthy requirements phase, and a significant budget.</p>
                 <p>What I bring that AI alone can't provide: the operational judgement to know what to build. Understanding the workflow deeply enough to scope the right solution. Knowing when something is good enough, and when it needs more.</p>
                 <p>The technology is not the hard part. The hard part is understanding the business.</p>
             </div>
             <div class="ai-panel reveal">
                 <div class="ai-stat">
-                    <div class="ai-stat-num">4 weeks</div>
-                    <div class="ai-stat-desc">From first conversation to production-ready portal. No development agency, no IT department.</div>
+                    <div class="ai-stat-num">Weeks</div>
+                    <div class="ai-stat-desc">From first conversation to a production system. No development agency, no IT department.</div>
                 </div>
                 <div class="ai-stat">
-                    <div class="ai-stat-num">Zero</div>
-                    <div class="ai-stat-desc">External development cost for a fully functional, role-based, multi-entity operations platform.</div>
+                    <div class="ai-stat-num">5+</div>
+                    <div class="ai-stat-desc">Custom operational systems and websites shipped across client businesses.</div>
                 </div>
                 <div class="ai-chips">
                     <span class="chip">Claude Code</span>
+                    <span class="chip">Grok Bot</span>
+                    <span class="chip">AI Agents</span>
                     <span class="chip">Supabase</span>
                     <span class="chip">Cloudflare</span>
                     <span class="chip">Vercel</span>
@@ -830,6 +865,20 @@
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="more-builds reveal">
+            <div class="mini-label">More shipped builds</div>
+            <div class="more-builds-list">
+                <div class="more-build">
+                    <div class="more-build-name">The MORECREATIVE</div>
+                    <p>Agency Operating System replacing 15+ spreadsheets, managing 356 talents and 273 brands.</p>
+                </div>
+                <div class="more-build">
+                    <div class="more-build-name">IDS-GCC</div>
+                    <p>Custom Operations Portal built in under six weeks.</p>
+                </div>
+            </div>
+            <a class="more-builds-link" href="portfolio.html">See all client work, including RJP Commercial Services and Cambourne &amp; Alconbury</a>
         </div>
     </div>
 </section>
@@ -990,14 +1039,31 @@
         el.classList.toggle('open');
     }
 
-    function toggleCS() {
+    function setCS(open) {
         const full = document.getElementById('csFull');
         const txt  = document.getElementById('csBtnText');
         const icon = document.getElementById('csBtnIcon');
-        const open = full.classList.toggle('open');
+        full.classList.toggle('open', open);
         txt.textContent = open ? 'Hide full case study' : 'Read the full case study';
         icon.style.transform = open ? 'rotate(180deg)' : '';
     }
+
+    function toggleCS() {
+        setCS(!document.getElementById('csFull').classList.contains('open'));
+    }
+
+    function expandCaseStudyFromHash() {
+        if (location.hash !== '#case-study') return;
+        setCS(true);
+        const el = document.getElementById('case-study');
+        if (!el) return;
+        requestAnimationFrame(() => {
+            window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 72, behavior: 'smooth' });
+        });
+    }
+
+    window.addEventListener('hashchange', expandCaseStudyFromHash);
+    expandCaseStudyFromHash();
 
     function submitForm() {
         const name    = document.getElementById('fname').value.trim();
